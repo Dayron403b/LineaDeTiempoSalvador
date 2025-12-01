@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Linea de Tiempo 1844-1861</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 40px 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 95%;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            padding: 40px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #2d3748;
+            margin-bottom: 30px;
+            font-size: 2.5em;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .timeline-wrapper {
+            position: relative;
+            overflow-x: auto;
+            overflow-y: visible;
+            padding: 180px 0 120px 0;
+        }
+
+        .timeline-main {
+            position: relative;
+            min-width: 2400px;
+            margin-left: 200px;
+            height: 400px;
+        }
+
+        .section-label {
+            position: absolute;
+            left: -200px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 10px;
+            font-weight: bold;
+            font-size: 1.1em;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+            z-index: 10;
+            width: 180px;
+            text-align: center;
+        }
+
+        .label-nacional {
+            top: 50px;
+        }
+
+        .label-global {
+            bottom: 50px;
+        }
+
+        .timeline-line {
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            transform: translateY(-50%);
+        }
+
+        .timeline-events {
+            display: flex;
+            justify-content: space-between;
+            position: relative;
+            height: 100%;
+        }
+
+        .timeline-item {
+            flex: 1;
+            position: relative;
+            display: flex;
+            justify-content: center;
+        }
+
+        .timeline-dot {
+            width: 20px;
+            height: 20px;
+            background: white;
+            border: 4px solid #667eea;
+            border-radius: 50%;
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 2;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .timeline-dot:hover {
+            width: 28px;
+            height: 28px;
+            border-width: 5px;
+            box-shadow: 0 0 20px rgba(102, 126, 234, 0.6);
+        }
+
+        .event-card {
+            position: absolute;
+            width: 260px;
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            border: 2px solid #e2e8f0;
+            transition: all 0.3s ease;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .event-card:hover {
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3);
+            transform: translateX(-50%) translateY(-5px);
+        }
+
+        .event-nacional {
+            bottom: calc(50% + 50px);
+            border-left: 4px solid #f56565;
+        }
+
+        .event-global {
+            top: calc(50% + 50px);
+            border-left: 4px solid #48bb78;
+        }
+
+        .event-card::after {
+            content: '';
+            position: absolute;
+            width: 2px;
+            height: 30px;
+            background: #cbd5e0;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .event-nacional::after {
+            top: 100%;
+        }
+
+        .event-global::after {
+            bottom: 100%;
+        }
+
+        .event-year {
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 8px;
+            font-size: 1.1em;
+        }
+
+        .event-title {
+            color: #2d3748;
+            font-size: 0.95em;
+            line-height: 1.4;
+            margin-bottom: 10px;
+        }
+
+        .event-image {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            background: #f7fafc;
+            border: 1px solid #e2e8f0;
+        }
+
+        .event-concept {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 6px 10px;
+            border-radius: 5px;
+            font-size: 0.85em;
+            font-weight: bold;
+            margin-top: 8px;
+            text-align: center;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+
+            h1 {
+                font-size: 1.8em;
+            }
+
+            .section-label {
+                font-size: 0.9em;
+                padding: 10px 15px;
+            }
+
+            .event-card {
+                width: 150px;
+                font-size: 0.85em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1> República Dominicana 1844-1861 </h1>
+        
+        <div class="timeline-wrapper">
+            <div class="timeline-main">
+                <div class="section-label label-nacional">NACIONAL</div>
+                <div class="section-label label-global"> GLOBAL</div>
+                
+                <div class="timeline-line"></div>
+                
+                <div class="timeline-events">
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="event-card event-nacional">
+                            <div class="event-year">27 Feb 1844</div>
+                            <img src="independencia.jpg" alt="Independencia Nacional" class="event-image">
+                            <div class="event-title">Independencia Nacional - Separación de Haití y proclamación de la República</div>
+                            <div class="event-concept">Independencia Nacional</div>
+                        </div>
+                        <div class="event-card event-global">
+                            <div class="event-year">1844</div>
+                            <img src="Telégrafo de Morse.jpg" alt="Telégrafo de Morse" class="event-image">
+                            <div class="event-title">Invención del telégrafo eléctrico de Samuel Morse - Primera línea telegráfica Washington-Baltimore</div>
+                            <div class="event-concept">Revolución de las Comunicaciones</div>
+                        </div>
+                    </div>
+
+                
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="event-card event-nacional">
+                            <div class="event-year">19 Mar 1844</div>
+                            <img src="Batalla del 19 de marzo.jpg" alt="Batalla del 19 de marzo" class="event-image">
+                            <div class="event-title">Batalla del 19 de marzo (Azua) - Victoria dominicana contra invasión haitiana</div>
+                            <div class="event-concept">Batalla del 19 de marzo</div>
+                        </div>
+                        <div class="event-card event-global">
+                            <div class="event-year">1845</div>
+                            <img src="Gran Hambruna Irlandesa.jpg" alt="Gran Hambruna en Irlanda" class="event-image">
+                            <div class="event-title">Gran Hambruna Irlandesa - Plaga de la papa causa más de un millón de muertes y emigración masiva</div>
+                            <div class="event-concept">Crisis Humanitaria</div>
+                        </div>
+                    </div>
+
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="event-card event-nacional">
+                            <div class="event-year">30 Mar 1844</div>
+                            <img src="Batalla del 30 de marzo.jpg" alt="Batalla del 30 de marzo" class="event-image">
+                            <div class="event-title">Batalla del 30 de marzo (Santiago) - Defensa exitosa del Cibao ante tropas haitianas</div>
+                            <div class="event-concept">Batalla del 30 de marzo</div>
+                        </div>
+                        <div class="event-card event-global">
+                            <div class="event-year">1848</div>
+                            <img src="Primavera de los Pueblos.jpg" alt="Primavera de los Pueblos" class="event-image">
+                            <div class="event-title">Primavera de los Pueblos - Ola de revoluciones liberales y nacionalistas en Europa (Francia, Italia, Alemania)</div>
+                            <div class="event-concept">Revoluciones Liberales</div>
+                        </div>
+                    </div>
+
+            
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="event-card event-nacional">
+                            <div class="event-year">6 Nov 1844</div>
+                            <img src="Primera Constitución dominicana.jpg" alt="Primera Constitución" class="event-image">
+                            <div class="event-title">Primera Constitución dominicana - Sancionada en San Cristóbal, establece gobierno republicano</div>
+                            <div class="event-concept">Primera Constitución dominicana</div>
+                        </div>
+                        <div class="event-card event-global">
+                            <div class="event-year">1849</div>
+                            <img src="Fiebre del Oro de California.jpg" alt="Fiebre del oro" class="event-image">
+                            <div class="event-title">Fiebre del Oro de California - Descubrimiento de oro atrae más de 300,000 personas al oeste americano</div>
+                            <div class="event-concept">Expansión hacia el Oeste</div>
+                        </div>
+                    </div>
+
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="event-card event-nacional">
+                            <div class="event-year">1844-1849</div>
+                            <img src="Artículo 210.jpg" alt="Artículo 210" class="event-image">
+                            <div class="event-title">Artículo 210 - Poderes especiales a Pedro Santana durante gobiernos constitucionales</div>
+                            <div class="event-concept">Artículo 210</div>
+                        </div>
+                        <div class="event-card event-global">
+                            <div class="event-year">1851</div>
+                            <img src="Gran Exposición de Londres  Palacio de Cristal.jpg" alt="Gran Exposición de Londres" class="event-image">
+                            <div class="event-title">Gran Exposición de Londres (Palacio de Cristal) - Primera exposición universal, símbolo de la Revolución Industrial</div>
+                            <div class="event-concept">Revolución Industrial</div>
+                        </div>
+                    </div>
+
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="event-card event-nacional">
+                            <div class="event-year">1849-1856</div>
+                            <img src="Pugnas Caudillistas.jpg" alt="Pugnas Caudillistas" class="event-image">
+                            <div class="event-title">Pugnas Caudillistas - Conflictos entre Santana y Báez por control del poder político</div>
+                            <div class="event-concept">Pugnas Caudillistas</div>
+                        </div>
+                        <div class="event-card event-global">
+                            <div class="event-year">1853-1856</div>
+                            <img src="Guerra de Crimea.jpg" alt="Guerra de Crimea" class="event-image">
+                            <div class="event-title">Guerra de Crimea - Imperio Ruso vs coalición de Imperio Otomano, Francia, Reino Unido y Piamonte-Cerdeña</div>
+                            <div class="event-concept">Conflictos Imperiales</div>
+                        </div>
+                    </div>
+
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="event-card event-nacional">
+                            <div class="event-year">1854-1856</div>
+                            <img src="Protectorado.jpg" alt="Búsqueda de Protectorado" class="event-image">
+                            <div class="event-title">Búsqueda de Protectorado - Intentos de protección extranjera (Francia, España, EE.UU.)</div>
+                            <div class="event-concept">Protectorado</div>
+                        </div>
+                        <div class="event-card event-global">
+                            <div class="event-year">1857</div>
+                            <img src="Rebelión de los Cipayos en India.jpg" alt="Rebelión de la India" class="event-image">
+                            <div class="event-title">Rebelión de los Cipayos en India - Gran levantamiento contra la Compañía Británica de las Indias Orientales</div>
+                            <div class="event-concept">Movimientos Anticoloniales</div>
+                        </div>
+                    </div>
+
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="event-card event-nacional">
+                            <div class="event-year">1856-1861</div>
+                            <img src="gobierno republicano inestable (2).jpg" alt="Gobierno Republicano inestable" class="event-image">
+                            <div class="event-title">Gobierno Republicano inestable - Crisis económica y amenaza haitiana constante</div>
+                            <div class="event-concept">República</div>
+                        </div>
+                        <div class="event-card event-global">
+                            <div class="event-year">1859</div>
+                            <img src="El Origen de las Especies Charles Darwin.jpg" alt="El Origen de las Especies" class="event-image">
+                            <div class="event-title">Publicación de "El Origen de las Especies" - Charles Darwin presenta la teoría de la evolución por selección natural</div>
+                            <div class="event-concept">Revolución Científica</div>
+                        </div>
+                    </div>
+
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="event-card event-nacional">
+                            <div class="event-year">18 Mar 1861</div>
+                            <img src="Anexión a España.jpg" alt="Anexión a España" class="event-image">
+                            <div class="event-title">Anexión a España - Santana entrega soberanía, termina Primera República</div>
+                            <div class="event-concept">Anexión a España</div>
+                        </div>
+                        <div class="event-card event-global">
+                            <div class="event-year">1861</div>
+                            <img src="Guerra Civil Estadounidense.jpg" alt="Guerra Civil Estadounidense" class="event-image">
+                            <div class="event-title">Inicio de la Guerra Civil Estadounidense - Conflicto entre la Unión (Norte) y la Confederación (Sur) sobre esclavitud</div>
+                            <div class="event-concept">Guerra Civil</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
